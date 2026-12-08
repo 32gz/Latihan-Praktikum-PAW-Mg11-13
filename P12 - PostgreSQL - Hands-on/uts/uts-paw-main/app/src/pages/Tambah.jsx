@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { DAFTAR_KATEGORI, DAFTAR_KONDISI } from '../constants/inventaris.js'
 import useKoleksi from '../hooks/useKoleksi.js'
 import './Tambah.css'
 
@@ -13,14 +14,19 @@ export default function Tambah() {
 
   const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const simpan = (e) => {
+  const simpan = async (e) => {
     e.preventDefault()
     if (form.judul.trim().length < 3) {
       setGalat('Judul wajib diisi, minimal 3 karakter.')
       return
     }
-    tambah({ ...form, judul: form.judul.trim() })
-    navigate('/koleksi')
+    setGalat('')
+    try {
+      await tambah({ ...form, judul: form.judul.trim(), kodeAlat: form.kodeAlat.trim() })
+      navigate('/koleksi')
+    } catch (err) {
+      setGalat(err.message)
+    }
   }
 
   return (
@@ -33,11 +39,9 @@ export default function Tambah() {
 
       <label htmlFor="kategori">Kategori</label>
       <select id="kategori" name="kategori" value={form.kategori} onChange={ubah}>
-        <option>Komputer</option>
-        <option>Jaringan</option>
-        <option>Multimedia</option>
-        <option>Elektronika</option>
-        <option>Alat Ukur</option>
+        {DAFTAR_KATEGORI.map((k) => (
+          <option key={k}>{k}</option>
+        ))}
       </select>
 
       <label htmlFor="kodeAlat">Kode Alat</label>
@@ -46,12 +50,11 @@ export default function Tambah() {
       <label htmlFor="jumlah">Jumlah</label>
       <input id="jumlah" type="number" min="0" name="jumlah" value={form.jumlah} onChange={ubah} />
 
-
       <label htmlFor="kondisi">Kondisi</label>
       <select id="kondisi" name="kondisi" value={form.kondisi} onChange={ubah}>
-        <option>Baik</option>
-        <option>Rusak Ringan</option>
-        <option>Rusak Berat</option>
+        {DAFTAR_KONDISI.map((k) => (
+          <option key={k}>{k}</option>
+        ))}
       </select>
 
       <button type="submit">Simpan</button>
