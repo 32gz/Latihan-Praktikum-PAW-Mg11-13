@@ -50,6 +50,12 @@ def halo(nama: str):
 @app.post("/matkul", response_model=MatkulOut, 
           status_code=201)
 def tambah(m: MatkulIn):
+    if any(item["kode"] == m.kode for item in DATA):
+        raise HTTPException(
+            status_code=409,
+            detail="Kode mata kuliah sudah ada",
+        )
+    
     baru = {"id": len(DATA) + 1, **m.model_dump()}
     DATA.append(baru)
     return baru
