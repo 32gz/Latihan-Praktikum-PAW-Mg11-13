@@ -1,0 +1,92 @@
+[
+  {
+    "id": "1",
+    "judul": "PC Desktop",
+    "kategori": "Komputer",
+    "kodeAlat": "KOM001",
+    "jumlah": 20,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "2",
+    "judul": "Laptop",
+    "kategori": "Komputer",
+    "kodeAlat": "KOM002",
+    "jumlah": 15,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "3",
+    "judul": "Router",
+    "kategori": "Jaringan",
+    "kodeAlat": "JAR001",
+    "jumlah": 10,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "4",
+    "judul": "Switch",
+    "kategori": "Jaringan",
+    "kodeAlat": "JAR002",
+    "jumlah": 7,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "5",
+    "judul": "Printer",
+    "kategori": "Multimedia",
+    "kodeAlat": "MUL001",
+    "jumlah": 3,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "6",
+    "judul": "Speaker",
+    "kategori": "Multimedia",
+    "kodeAlat": "MUL002",
+    "jumlah": 4,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "7",
+    "judul": "Arduino Uno",
+    "kategori": "Elektronika",
+    "kodeAlat": "ELK001",
+    "jumlah": 20,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "8",
+    "judul": "Raspberry Pi",
+    "kategori": "Elektronika",
+    "kodeAlat": "ELK002",
+    "jumlah": 20,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "9",
+    "judul": "Power Meter",
+    "kategori": "Alat Ukur",
+    "kodeAlat": "UKR001",
+    "jumlah": 8,
+    "kondisi": "Baik"
+  },
+
+  {
+    "id": "10",
+    "judul": "USB Tester",
+    "kategori": "Alat Ukur",
+    "kodeAlat": "UKR002",
+    "jumlah": 6,
+    "kondisi": "Baik"
+  }
+]
+
