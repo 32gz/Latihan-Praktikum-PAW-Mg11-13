@@ -22,6 +22,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+class MatkulIn(BaseModel):
+    kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
+    nama: str = Field(min_length=3)
+    sks: int = Field(ge=1, le=6)
+
+class MatkulOut(MatkulIn):
+    id: int
+
 @app.get("/matkul")
 def daftar(sks: int | None = None, batas: int = 8):
     hasil = [m for m in DATA if sks is None or m["sks"] == sks]
@@ -38,6 +46,13 @@ def detail(kode: str):
 @app.get("/halo/{nama}")
 def halo(nama: str):
     return {"pesan": f"Halo {nama}"}
+
+@app.post("/matkul", response_model=MatkulOut, 
+          status_code=201)
+def tambah(m: MatkulIn):
+    baru = {"id": len(DATA) + 1, **m.model_dump()}
+    DATA.append(baru)
+    return baru
 
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
