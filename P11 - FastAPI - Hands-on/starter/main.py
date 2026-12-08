@@ -51,14 +51,25 @@ def halo(nama: str):
           status_code=201)
 def tambah(m: MatkulIn):
     if any(item["kode"] == m.kode for item in DATA):
-        raise HTTPException(
-            status_code=409,
-            detail="Kode mata kuliah sudah ada",
+        raise HTTPException(status_code=409,
+                            detail="Kode mata kuliah sudah ada",
         )
     
     baru = {"id": len(DATA) + 1, **m.model_dump()}
     DATA.append(baru)
     return baru
+
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah(kode: str, m: MatkulIn):
+    for i, item in enumerate(DATA):
+        if item["kode"] == kode:
+            diperbarui = {"id": item.get("id", i + 1), **m.model_dump()}
+            DATA[i] = diperbarui
+            return diperbarui
+
+    raise HTTPException(status_code=404,
+                        detail="Mata kuliah tidak ditemukan",
+    )
 
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
