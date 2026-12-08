@@ -25,10 +25,14 @@ class MatkulIn(BaseModel):
     deskripsi: str | None = None
 
 
-class MatkulOut(MatkulIn):
+class MatkulOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    kode: str
+    nama: str
+    sks: int
+    deskripsi: str | None = None
 
 
 @app.get("/")
