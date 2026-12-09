@@ -69,8 +69,20 @@ export function KoleksiProvider({ children }) {
     setItems((lama) => lama.filter((item) => String(item.id) !== String(id)))
   }
 
+  const saranKategori = (judul, signal) =>
+    kirimPermintaan(
+      `${API_URL}/saran-kategori`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ judul }),
+        signal,
+      },
+      'Gagal meminta saran AI',
+    )
+
   return (
-    <KoleksiContext.Provider value={{ items, loading, error, tambah, ubah, hapus }}>
+    <KoleksiContext.Provider value={{ items, loading, error, tambah, ubah, hapus, saranKategori }}>
       {children}
     </KoleksiContext.Provider>
   )
