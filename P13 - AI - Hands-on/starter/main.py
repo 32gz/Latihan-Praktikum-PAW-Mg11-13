@@ -1,3 +1,4 @@
+import asyncio
 import os
 from typing import Literal
 
@@ -74,6 +75,7 @@ async def tanya_llm(sistem: str, isi: str) -> str:
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas(data: TeksIn):
     if MODE == "tiruan":
+        await asyncio.sleep(3)
         return Ringkasan(
             poin=[
                 "Pengumuman diringkas dalam mode tiruan.",
